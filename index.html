@@ -346,21 +346,19 @@
           <h2 class="font-serif-title text-2xl font-semibold text-slate-900">Creative Works</h2>
           <p class="mt-1 text-sm text-slate-600">Visual storytelling translating coastal flood history and floodplain policy for broader audiences.</p>
 
-          <article class="mt-5 rounded-xl border border-slate-200 bg-gradient-to-br from-slate-900 to-teal-950 p-6 text-white">
-            <div class="flex flex-wrap items-center gap-2 text-xs text-teal-200">
-              <span class="rounded-full bg-white/10 px-2.5 py-0.5 font-medium">Graphic Narrative · Episode One</span>
-              <span>Southwest Florida · Floodplain Policy</span>
-            </div>
-            <h3 class="mt-3 font-serif-title text-xl font-semibold text-white">Cape Coral: A City Built on Water — The Discovery</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-200">
-              A research-grounded comic tracing Cape Coral’s 400+ miles of dredged canals, Hurricane Ian’s storm surge, and how FEMA’s 50% substantial-damage rule shapes post-storm rebuilding. Includes annotated field notes and primary sources from NHC, NWS, U.S. Census Bureau, SFWMD, and the City of Cape Coral.
-            </p>
-            <div class="mt-4 flex flex-wrap items-center gap-3">
-              <button id="comicInfoBtn" type="button"
-                      class="rounded-md bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-900 hover:bg-teal-50 transition-colors">
-                How to link PDF in your repo
-              </button>
-              <span class="font-mono text-[11px] text-teal-200/80">assets/comics/Cape-Coral-Episode-01.pdf</span>
+          <article class="mt-5 grid items-center gap-6 rounded-xl bg-gradient-to-br from-slate-900 to-teal-950 p-6 text-white sm:grid-cols-[minmax(140px,30%)_1fr]">
+            <a href="comics/Cape-Coral-Episode-01.html" class="mx-auto block w-full max-w-[220px] rounded-md shadow-xl transition hover:-translate-y-1" aria-label="Read Cape Coral, episode one">
+              <img src="comics/Cape-Coral-Episode-01.webp" width="1024" height="1536" loading="lazy" class="h-auto w-full rounded-md" alt="Ryan looks down over the canals of Cape Coral at sunset." />
+            </a>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-widest text-amber-300">Episode 01 &nbsp; / &nbsp; The Discovery</p>
+              <h3 class="mt-3 font-serif-title text-3xl font-semibold text-white">Cape Coral: A City Built on Water</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-200">Ryan thinks the blue lines on his map are streets. Then he spots a boat. His search takes him from a soccer field in Orlando to the origins of Cape Coral’s canals and the decisions families faced after Hurricane Ian.</p>
+              <p class="mt-3 text-xs text-teal-200">14 pages &nbsp; · &nbsp; Includes field notes and sources</p>
+              <div class="mt-5 flex flex-wrap items-center gap-3">
+                <a href="comics/Cape-Coral-Episode-01.html" class="rounded-md bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-teal-50">Read online →</a>
+                <a href="comics/Cape-Coral-Episode-01.pdf" download class="rounded-md border border-teal-200/60 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">Download PDF</a>
+              </div>
             </div>
           </article>
         </section>
@@ -377,22 +375,6 @@
         </footer>
 
       </main>
-    </div>
-  </div>
-
-  <!-- Info Modal (replaces alert) -->
-  <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xl">
-      <div class="flex items-start justify-between gap-4">
-        <h3 id="modalTitle" class="text-base font-semibold text-slate-900">Adding Local Files to Your GitHub Repo</h3>
-        <button id="closeModalBtn" type="button" aria-label="Close modal" class="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700">
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <p id="modalBody" class="mt-2 text-sm leading-relaxed text-slate-600"></p>
-      <div class="mt-5 flex justify-end">
-        <button id="modalOkBtn" type="button" class="rounded-md bg-accent px-4 py-1.5 text-xs font-semibold text-white hover:bg-teal-900">Got it</button>
-      </div>
     </div>
   </div>
 
@@ -968,28 +950,6 @@
         mobileMenuBtn.setAttribute('aria-expanded', 'false');
       });
     });
-
-    // Modal
-    const modal = document.getElementById('infoModal');
-    function openModal(title, body) {
-      document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalBody').textContent = body;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-    function closeModal() {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-    document.getElementById('comicInfoBtn').addEventListener('click', () => {
-      openModal(
-        'Linking Your Comic PDF in GitHub Pages',
-        'Drop Cape-Coral-Episode-01.pdf into assets/comics/ inside your KaiserMSU.github.io repository (or link a Google Drive share URL if the file exceeds GitHub’s 100 MB limit) and change this button to an <a> tag pointing to that path.'
-      );
-    });
-    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
-    document.getElementById('modalOkBtn').addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
     // Initial Render
     renderNews();
