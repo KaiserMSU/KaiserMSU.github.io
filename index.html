@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaiser Mostafiz · Flood Risk, Coastal Adaptation &amp; Disaster Governance</title>
+  <meta name="description" content="Kaiser Mostafiz — Ph.D. Student in Public Affairs at the University of Central Florida. Research in flood risk management, coastal adaptation, disaster governance, GIS, and hydrology." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            ink: '#111827',
+            muted: '#4b5563',
+            subtle: '#6b7280',
+            surface: '#fafaf9',
+            accent: '#0f4c5c',
+            accentSoft: '#e6f2f5',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #ffffff;
+      color: #111827;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-serif-title {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    .bibtex-pre {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .nav-link-active {
+      color: #0f4c5c;
+      font-weight: 600;
+    }
+    .filter-pill-active {
+      background-color: #0f4c5c;
+      color: #ffffff;
+      border-color: #0f4c5c;
+    }
+  </style>
+</head>
+<body class="bg-white text-ink selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#about" class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-slate-900 hover:text-accent transition-colors">
+        <span class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-accent text-xs font-bold text-white">KM</span>
+        <span>Kaiser Mostafiz</span>
+      </a>
+
+      <nav class="hidden items-center gap-6 text-sm text-slate-600 md:flex" aria-label="Primary">
+        <a href="#about" class="hover:text-accent transition-colors">About</a>
+        <a href="#research" class="hover:text-accent transition-colors">Research</a>
+        <a href="#projects" class="hover:text-accent transition-colors">Projects</a>
+        <a href="#awards" class="hover:text-accent transition-colors">Awards</a>
+        <a href="#fieldwork" class="hover:text-accent transition-colors">Fieldwork</a>
+        <a href="#certificates" class="hover:text-accent transition-colors">Certificates</a>
+        <a href="#creative" class="hover:text-accent transition-colors">Creative Works</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="https://drive.google.com/file/d/1LGCsmseT8P36T8aMdplopMMTaAwyMqvU/preview" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-accent hover:text-accent transition-colors">
+          CV
+          <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg>
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+                class="inline-flex items-center justify-center rounded-md border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 md:hidden">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden border-t border-slate-200 bg-white px-4 py-3 md:hidden">
+      <div class="flex flex-col gap-2 text-sm text-slate-700">
+        <a href="#about" class="mobile-nav-link rounded px-2 py-1.5 hover:bg-slate-50">About</a>
+        <a href="#research" class="mobile-nav-link rounded px-2 py-1.5 hover:bg-slate-50">Research</a>
+        <a href="#projects" class="mobile-nav-link rounded px-2 py-1.5 hover:bg-slate-50">Projects</a>
+        <a href="#awards" class="mobile-nav-link rounded px-2 py-1.5 hover:bg-slate-50">Awards</a>
+        <a href="#fieldwork" class="mobile-nav-link rounded px-2 py-1.5 hover:bg-slate-50">Fieldwork &amp; Gallery</a>
+        <a href="#certificates" class="mobile-nav-link rounded px-2 py-1.5 hover:bg-slate-50">Certificates</a>
+        <a href="#creative" class="mobile-nav-link rounded px-2 py-1.5 hover:bg-slate-50">Creative Works</a>
+        <a href="https://drive.google.com/file/d/1LGCsmseT8P36T8aMdplopMMTaAwyMqvU/preview" target="_blank" rel="noopener noreferrer"
+           class="mt-1 inline-flex items-center gap-1.5 rounded bg-accent px-3 py-2 text-xs font-medium text-white w-fit">
+          Open CV (PDF)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Two-Column Academic Layout -->
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+
+      <!-- Left Sticky Profile Sidebar -->
+      <aside class="lg:col-span-4">
+        <div class="lg:sticky lg:top-20 space-y-6">
+          <!-- Profile Card -->
+          <div class="flex flex-col items-start">
+            <div class="relative mb-4 flex h-24 w-24 items-center justify-center rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-900 via-teal-950 to-accent text-2xl font-serif-title font-semibold text-white shadow-sm">
+              KM
+              <span class="absolute -bottom-1 -right-1 inline-flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-emerald-500" title="Open to research collaboration"></span>
+            </div>
+            <h1 class="font-serif-title text-2xl font-semibold tracking-tight text-slate-900">Kaiser Mostafiz</h1>
+            <p class="mt-1 text-sm font-medium text-accent">Ph.D. Student · Public Affairs, UCF</p>
+            <p class="mt-0.5 text-xs text-slate-500">Geospatial Analyst · Hydrology &amp; Disaster Governance</p>
+
+            <!-- Email Copy Row -->
+            <div class="mt-3 flex items-center gap-2">
+              <a href="mailto:kaiser.bibm@gmail.com" class="font-mono text-xs text-slate-700 hover:text-accent underline decoration-slate-300 underline-offset-2">
+                kaiser.bibm@gmail.com
+              </a>
+              <button id="copyEmailBtn" type="button"
+                      class="rounded border border-slate-200 px-1.5 py-0.5 text-[11px] font-medium text-slate-500 hover:border-accent hover:text-accent transition-colors">
+                Copy
+              </button>
+            </div>
+
+            <!-- Action Links -->
+            <div class="mt-4 flex flex-wrap gap-2">
+              <a href="https://drive.google.com/file/d/1LGCsmseT8P36T8aMdplopMMTaAwyMqvU/preview" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-white hover:bg-teal-900 transition-colors">
+                CV (PDF)
+              </a>
+              <a href="https://www.researchgate.net/profile/Kaiser-Mostafiz/research" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-accent hover:text-accent transition-colors">
+                ResearchGate
+              </a>
+              <a href="https://github.com/KaiserMSU" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-accent hover:text-accent transition-colors">
+                GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/kaisermostafiz/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-accent hover:text-accent transition-colors">
+                LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <!-- Compact Experience & Education Timeline -->
+          <div class="border-t border-slate-200 pt-5">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Affiliation &amp; Background</h2>
+            <ol class="mt-3 space-y-4">
+              <li class="relative pl-4 before:absolute before:left-0 before:top-1.5 before:h-2 before:w-2 before:rounded-full before:bg-accent">
+                <div class="flex items-baseline justify-between gap-2">
+                  <p class="text-sm font-semibold text-slate-900">University of Central Florida</p>
+                  <span class="text-[11px] font-medium text-slate-400 shrink-0">Orlando, FL</span>
+                </div>
+                <p class="text-xs font-medium text-slate-700">Ph.D. Student in Public Affairs</p>
+                <p class="mt-0.5 text-xs text-slate-500">↳ Flood risk management, coastal adaptation &amp; disaster governance</p>
+              </li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-1.5 before:h-2 before:w-2 before:rounded-full before:bg-slate-300">
+                <div class="flex items-baseline justify-between gap-2">
+                  <p class="text-sm font-semibold text-slate-900">OEWRI, Missouri State University</p>
+                  <span class="text-[11px] font-medium text-slate-400 shrink-0">Springfield, MO</span>
+                </div>
+                <p class="text-xs font-medium text-slate-700">Graduate Research Assistant</p>
+                <p class="mt-0.5 text-xs text-slate-500">↳ Water quality, wetland coring, GIS, STEPL modeling &amp; ArcGIS Instant Apps</p>
+              </li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-1.5 before:h-2 before:w-2 before:rounded-full before:bg-slate-300">
+                <div class="flex items-baseline justify-between gap-2">
+                  <p class="text-sm font-semibold text-slate-900">Missouri State University</p>
+                  <span class="text-[11px] font-medium text-slate-400 shrink-0">Aug 2026</span>
+                </div>
+                <p class="text-xs font-medium text-slate-700">M.S. in Geography and Geology</p>
+                <p class="mt-0.5 text-xs text-slate-500">↳ Advisor: Tasnuba Jerin · Thesis on Lower Midwest flood-regime shifts</p>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Office Hours / Availability Card -->
+          <div class="rounded-xl border border-slate-200 bg-surface p-4 text-xs text-slate-600">
+            <p class="font-semibold text-slate-800">Connect &amp; Collaboration</p>
+            <p class="mt-1 leading-relaxed">
+              Open to discussions on flood risk, geospatial analysis, and disaster governance. Generally available Mon–Fri, 8:00 AM – 5:00 PM (GMT-6); messages outside these hours are welcome.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Main Content Column -->
+      <main class="lg:col-span-8 space-y-14">
+
+        <!-- About Section -->
+        <section id="about" class="scroll-mt-24">
+          <div class="space-y-4 text-[15px] leading-relaxed text-slate-700">
+            <p>
+              I am a doctoral student in <strong class="font-semibold text-slate-900">Public Affairs</strong> at the <strong class="font-semibold text-slate-900">University of Central Florida</strong>, focusing on flood risk management, coastal adaptation, and disaster governance. My research connects geospatial analysis with public policy and administration to understand where risks arise, which communities are vulnerable, and how public institutions respond.
+            </p>
+            <p>
+              Building on my background in GIS, hydrologic and spatial analysis, remote sensing, and vulnerability assessment, I am developing a research agenda around how risk information informs public decisions. I am particularly interested in why some flood-risk concerns gain government attention, how disasters create opportunities for policy change, and how institutional rules, political priorities, and organizational capacity support or constrain action.
+            </p>
+            <p>
+              Through this work, I seek to connect the assessment of physical and social risks with the study of policy change and public-sector decision-making. My broader goal is to inform effective and equitable approaches to hazard mitigation, disaster preparedness, and coastal adaptation.
+            </p>
+          </div>
+
+          <!-- Research Themes Grid -->
+          <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5 hover:border-teal-300 transition-colors">
+              <p class="text-xs font-semibold uppercase tracking-wide text-accent">Flood Risk &amp; Hydrologic Shifts</p>
+              <p class="mt-1 text-xs text-slate-600">Magnitude–frequency analysis, regime clustering, USGS gaging records (1960–2020), and explainable GeoAI.</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5 hover:border-teal-300 transition-colors">
+              <p class="text-xs font-semibold uppercase tracking-wide text-accent">Coastal Adaptation &amp; Policy</p>
+              <p class="mt-1 text-xs text-slate-600">Disaster governance, floodplain rules, post-disaster rebuilding, and institutional capacity.</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5 hover:border-teal-300 transition-colors">
+              <p class="text-xs font-semibold uppercase tracking-wide text-accent">Remote Sensing &amp; Water Quality</p>
+              <p class="mt-1 text-xs text-slate-600">Spatiotemporal river water quality assessment, SAR, drought &amp; algal bloom monitoring.</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5 hover:border-teal-300 transition-colors">
+              <p class="text-xs font-semibold uppercase tracking-wide text-accent">Watershed Fieldwork &amp; GIS</p>
+              <p class="mt-1 text-xs text-slate-600">Wetland soil coring, XRF sample prep, STEPL watershed modeling, LiDAR 3D extraction, and R/QGIS/ArcGIS Pro.</p>
+            </div>
+          </div>
+
+          <!-- Recent News & Milestones -->
+          <div class="mt-8 rounded-xl border border-slate-200 bg-surface p-5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold text-slate-900">Recent Milestones</h2>
+              <button id="toggleNewsBtn" type="button" class="text-xs font-medium text-accent hover:underline">
+                Show all
+              </button>
+            </div>
+            <ul id="newsList" class="mt-3 space-y-2.5 text-xs text-slate-700"></ul>
+          </div>
+        </section>
+
+        <!-- Research Works Section -->
+        <section id="research" class="scroll-mt-24 border-t border-slate-200 pt-10">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 class="font-serif-title text-2xl font-semibold text-slate-900">Research Works</h2>
+              <p class="mt-1 text-sm text-slate-600">Thesis, journal articles, conference papers, posters, and open hydrological datasets.</p>
+            </div>
+            <a href="https://www.researchgate.net/profile/Kaiser-Mostafiz/research" target="_blank" rel="noopener noreferrer"
+               class="text-xs font-medium text-accent hover:underline shrink-0">
+              Full profile on ResearchGate →
+            </a>
+          </div>
+
+          <!-- Filter Pills -->
+          <div id="researchFilters" class="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Filter research works"></div>
+
+          <!-- Research Cards -->
+          <div id="researchList" class="mt-5 space-y-4"></div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="scroll-mt-24 border-t border-slate-200 pt-10">
+          <div>
+            <h2 class="font-serif-title text-2xl font-semibold text-slate-900">Projects</h2>
+            <p class="mt-1 text-sm text-slate-600">Applied GIS, hydrology, spatial analysis, 3D LiDAR modeling, and STEM outreach.</p>
+          </div>
+
+          <div id="projectFilters" class="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects"></div>
+          <div id="projectsGrid" class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2"></div>
+        </section>
+
+        <!-- Awards & Honors Section -->
+        <section id="awards" class="scroll-mt-24 border-t border-slate-200 pt-10">
+          <h2 class="font-serif-title text-2xl font-semibold text-slate-900">Awards &amp; Honors</h2>
+          <div class="mt-5 space-y-4">
+            <article class="rounded-xl border border-slate-200 bg-white p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center rounded-full bg-accentSoft px-2.5 py-0.5 text-xs font-semibold text-accent">Summer 2026</span>
+                <span class="text-xs text-slate-500">Graduate College · Missouri State University</span>
+              </div>
+              <h3 class="mt-2 text-base font-semibold text-slate-900">Summer 2026 Graduate Research Assistantship Award</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+                Awarded for the research proposal <em>“Explainable GeoAI Assessment of Extreme Flood Changes Across Missouri (1960–2020),”</em> focusing on flood frequency change, hydrologic regime shifts, and using explainable GeoAI to identify watershed characteristics influencing extreme flood behavior across Missouri.
+              </p>
+              <div class="mt-3">
+                <a href="https://www.linkedin.com/posts/kaisermostafiz_missouristateuniversity-graduateresearch-ugcPost-7452384918032052225-Wzmz" target="_blank" rel="noopener noreferrer"
+                   class="text-xs font-medium text-accent hover:underline">
+                  View announcement on LinkedIn →
+                </a>
+              </div>
+            </article>
+
+            <article class="rounded-xl border border-slate-200 bg-white p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center rounded-full bg-accentSoft px-2.5 py-0.5 text-xs font-semibold text-accent">May 2025</span>
+                <span class="text-xs text-slate-500">School of Earth, Environment &amp; Sustainability · Missouri State University</span>
+              </div>
+              <h3 class="mt-2 text-base font-semibold text-slate-900">Milton D. Rafferty Scholarship</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+                Recognized by the Department of Geography / School of Earth, Environment and Sustainability at Missouri State University (May 2, 2025).
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Fieldwork & Gallery Section -->
+        <section id="fieldwork" class="scroll-mt-24 border-t border-slate-200 pt-10">
+          <div>
+            <h2 class="font-serif-title text-2xl font-semibold text-slate-900">Fieldwork &amp; Gallery</h2>
+            <p class="mt-1 text-sm text-slate-600">Wetland coring, watershed monitoring, lab processing, conferences, and field notes.</p>
+          </div>
+
+          <div id="galleryFilters" class="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Filter fieldwork gallery"></div>
+          <div id="galleryGrid" class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2"></div>
+        </section>
+
+        <!-- Certificates & Training Section -->
+        <section id="certificates" class="scroll-mt-24 border-t border-slate-200 pt-10">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 class="font-serif-title text-2xl font-semibold text-slate-900">Certificates &amp; Training</h2>
+              <p class="mt-1 text-sm text-slate-600">Technical training in ArcGIS Pro, Remote Sensing, SAR, R/QGIS, and laboratory safety.</p>
+            </div>
+            <div class="w-full sm:w-56">
+              <label for="certSearch" class="sr-only">Search certificates</label>
+              <input id="certSearch" type="search" placeholder="Filter certificates..."
+                     class="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-700 placeholder:text-slate-400 focus:border-accent focus:outline-none" />
+            </div>
+          </div>
+
+          <div id="certFilters" class="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Filter certificates"></div>
+          <div id="certList" class="mt-4 divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white"></div>
+          <p id="certCount" class="mt-2 text-xs text-slate-400"></p>
+        </section>
+
+        <!-- Creative Works Section -->
+        <section id="creative" class="scroll-mt-24 border-t border-slate-200 pt-10">
+          <h2 class="font-serif-title text-2xl font-semibold text-slate-900">Creative Works</h2>
+          <p class="mt-1 text-sm text-slate-600">Visual storytelling translating coastal flood history and floodplain policy for broader audiences.</p>
+
+          <article class="mt-5 rounded-xl border border-slate-200 bg-gradient-to-br from-slate-900 to-teal-950 p-6 text-white">
+            <div class="flex flex-wrap items-center gap-2 text-xs text-teal-200">
+              <span class="rounded-full bg-white/10 px-2.5 py-0.5 font-medium">Graphic Narrative · Episode One</span>
+              <span>Southwest Florida · Floodplain Policy</span>
+            </div>
+            <h3 class="mt-3 font-serif-title text-xl font-semibold text-white">Cape Coral: A City Built on Water — The Discovery</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-200">
+              A research-grounded comic tracing Cape Coral’s 400+ miles of dredged canals, Hurricane Ian’s storm surge, and how FEMA’s 50% substantial-damage rule shapes post-storm rebuilding. Includes annotated field notes and primary sources from NHC, NWS, U.S. Census Bureau, SFWMD, and the City of Cape Coral.
+            </p>
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <button id="comicInfoBtn" type="button"
+                      class="rounded-md bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-900 hover:bg-teal-50 transition-colors">
+                How to link PDF in your repo
+              </button>
+              <span class="font-mono text-[11px] text-teal-200/80">assets/comics/Cape-Coral-Episode-01.pdf</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-slate-200 pt-6 pb-10 text-xs text-slate-500 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 Kaiser Mostafiz · Built for GitHub Pages (<span class="font-mono">KaiserMSU.github.io</span>)</p>
+          <div class="flex items-center gap-4">
+            <a href="mailto:kaiser.bibm@gmail.com" class="hover:text-accent">Email</a>
+            <a href="https://github.com/KaiserMSU" target="_blank" rel="noopener noreferrer" class="hover:text-accent">GitHub</a>
+            <a href="https://www.linkedin.com/in/kaisermostafiz/" target="_blank" rel="noopener noreferrer" class="hover:text-accent">LinkedIn</a>
+            <a href="https://www.researchgate.net/profile/Kaiser-Mostafiz/research" target="_blank" rel="noopener noreferrer" class="hover:text-accent">ResearchGate</a>
+          </div>
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Info Modal (replaces alert) -->
+  <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xl">
+      <div class="flex items-start justify-between gap-4">
+        <h3 id="modalTitle" class="text-base font-semibold text-slate-900">Adding Local Files to Your GitHub Repo</h3>
+        <button id="closeModalBtn" type="button" aria-label="Close modal" class="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p id="modalBody" class="mt-2 text-sm leading-relaxed text-slate-600"></p>
+      <div class="mt-5 flex justify-end">
+        <button id="modalOkBtn" type="button" class="rounded-md bg-accent px-4 py-1.5 text-xs font-semibold text-white hover:bg-teal-900">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-2 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-medium text-white opacity-0 shadow-lg transition-all duration-200"></div>
+
+  <script>
+    const NEWS_ITEMS = [
+      { date: 'Aug 2026', badge: 'Thesis', text: 'Completed M.S. thesis in Geography and Geology at Missouri State University: "Flood-Regime Shifts Across the Lower Midwest, USA" (Advisor: Tasnuba Jerin).' },
+      { date: 'Summer 2026', badge: 'Award', text: 'Selected for the Summer 2026 Graduate Research Assistantship Award from the Graduate College at Missouri State University for Explainable GeoAI flood research.' },
+      { date: 'Apr 2026', badge: 'Talk', text: 'Presented "Spatial Patterns of Flood Magnitude Change across the Lower Midwest (1960–2020)" at the 33rd Annual Frank Einhellig Graduate Interdisciplinary Forum (EIDF).' },
+      { date: 'Feb 2026', badge: 'Poster', text: 'Presented "Integrating GIS and Hydrological Data to Assess Climate Change-Driven Flood Risks in Missouri" at the 2026 Missouri Natural Resources Conference (MNRC).' },
+      { date: '2025', badge: 'Talk', text: 'Presented thesis findings on Lower Midwest hydrological flood shifts at the SEDAAG Annual Meeting 2025 in Lexington, KY.' },
+      { date: 'Jun 2025', badge: 'Paper', text: 'Published "Assessing Spatiotemporal Water Quality Changes in the Karnaphuli River in Bangladesh Using Remote Sensing Techniques" (DOI: 10.34218/IJCIET_16_03_002).' },
+      { date: 'May 2025', badge: 'Award', text: 'Received the Milton D. Rafferty Scholarship from the School of Earth, Environment and Sustainability, Missouri State University.' },
+      { date: 'Apr 2025', badge: 'Talk', text: 'Presented "Hydrological Shifts in Flood Magnitude and Recurrence: A Case Study of the Lower Missouri River Basin" at the 32nd Annual EIDF.' },
+      { date: '2025', badge: 'Service', text: 'Served as a judge for the 2025 Missouri Junior Academy of Science (MJAS) competition.' }
+    ];
+
+    const RESEARCH_WORKS = [
+      {
+        id: 'thesis-2026',
+        category: 'thesis-articles',
+        type: 'M.S. Thesis',
+        date: 'August 2026',
+        title: 'Flood-Regime Shifts Across the Lower Midwest, USA: Identifying Patterns Through Flood Magnitude–Frequency Analysis and Clustering',
+        authors: 'Kaiser Mostafiz · Advisor: Tasnuba Jerin',
+        venue: 'Master of Science in Geography and Geology, Missouri State University',
+        doi: '10.13140/RG.2.2.15533.24805',
+        url: 'https://doi.org/10.13140/RG.2.2.15533.24805',
+        bibtex: `@mastersthesis{mostafiz2026floodregime,\n  title={Flood-Regime Shifts Across the Lower Midwest, USA: Identifying Patterns Through Flood Magnitude--Frequency Analysis and Clustering},\n  author={Mostafiz, Kaiser},\n  year={2026},\n  month={August},\n  school={Missouri State University},\n  doi={10.13140/RG.2.2.15533.24805}\n}`
+      },
+      {
+        id: 'karnaphuli-2025',
+        category: 'thesis-articles',
+        type: 'Journal Article',
+        date: 'June 2025',
+        title: 'Assessing Spatiotemporal Water Quality Changes in the Karnaphuli River in Bangladesh Using Remote Sensing Techniques',
+        authors: 'Kaiser Mostafiz, Shishir Kumar Das, Mohammad Noor Uddin',
+        venue: 'International Journal of Civil Engineering and Technology (IJCIET)',
+        doi: '10.34218/IJCIET_16_03_002',
+        url: 'https://doi.org/10.34218/IJCIET_16_03_002',
+        bibtex: `@article{mostafiz2025karnaphuli,\n  title={Assessing Spatiotemporal Water Quality Changes in the Karnaphuli River in Bangladesh Using Remote Sensing Techniques},\n  author={Mostafiz, Kaiser and Das, Shishir Kumar and Uddin, Mohammad Noor},\n  journal={International Journal of Civil Engineering and Technology},\n  year={2025},\n  month={June},\n  doi={10.34218/IJCIET_16_03_002}\n}`
+      },
+      {
+        id: 'eidf-2026',
+        category: 'conferences',
+        type: 'Conference Paper',
+        date: 'April 2026',
+        title: 'Spatial Patterns of Flood Magnitude Change across the Lower Midwest (1960–2020)',
+        authors: 'Kaiser Mostafiz, Tasnuba Jerin',
+        venue: '33rd Annual Frank Einhellig Graduate Interdisciplinary Forum (EIDF)',
+        doi: null,
+        url: 'https://www.researchgate.net/profile/Kaiser-Mostafiz/research',
+        bibtex: `@inproceedings{mostafiz2026spatial,\n  title={Spatial Patterns of Flood Magnitude Change across the Lower Midwest (1960--2020)},\n  author={Mostafiz, Kaiser and Jerin, Tasnuba},\n  booktitle={33rd Annual Frank Einhellig Graduate Interdisciplinary Forum (EIDF)},\n  year={2026},\n  month={April}\n}`
+      },
+      {
+        id: 'mnrc-2026',
+        category: 'conferences',
+        type: 'Poster',
+        date: 'February 2026',
+        title: 'Integrating GIS and Hydrological Data to Assess Climate Change-Driven Flood Risks in Missouri',
+        authors: 'Kaiser Mostafiz',
+        venue: '2026 Missouri Natural Resources Conference (MNRC)',
+        doi: '10.13140/RG.2.2.30353.19048',
+        url: 'https://doi.org/10.13140/RG.2.2.30353.19048',
+        bibtex: `@misc{mostafiz2026mnrc,\n  title={Integrating GIS and Hydrological Data to Assess Climate Change-Driven Flood Risks in Missouri},\n  author={Mostafiz, Kaiser},\n  howpublished={Poster, 2026 Missouri Natural Resources Conference},\n  year={2026},\n  month={February},\n  doi={10.13140/RG.2.2.30353.19048}\n}`
+      },
+      {
+        id: 'eidf-2025',
+        category: 'conferences',
+        type: 'Conference Paper',
+        date: 'April 2025',
+        title: 'Hydrological Shifts in Flood Magnitude and Recurrence: A Case Study of the Lower Missouri River Basin',
+        authors: 'Kaiser Mostafiz',
+        venue: '32nd Annual Frank Einhellig Graduate Interdisciplinary Forum (EIDF)',
+        doi: null,
+        url: 'https://www.linkedin.com/posts/kaiser-mostafiz-6b7864184_researchpresentation-climatechange-floodrisk-activity-7322080030371577856-OCKe',
+        bibtex: `@inproceedings{mostafiz2025hydrological,\n  title={Hydrological Shifts in Flood Magnitude and Recurrence: A Case Study of the Lower Missouri River Basin},\n  author={Mostafiz, Kaiser},\n  booktitle={32nd Annual Frank Einhellig Graduate Interdisciplinary Forum (EIDF)},\n  year={2025},\n  month={April}\n}`
+      },
+      {
+        id: 'bprc-2016',
+        category: 'conferences',
+        type: 'Conference Paper',
+        date: 'February 2016',
+        title: 'Planning Practice in Municipality Level of Bangladesh: A Study on Tangail Municipality',
+        authors: 'Muhammad Rakibul, Md. Rakibul Hasan Kauser, Kaiser Mostafiz, et al.',
+        venue: 'Bangladesh Planning Research Conference (BPRC)',
+        doi: null,
+        url: 'https://www.researchgate.net/profile/Kaiser-Mostafiz/research',
+        bibtex: `@inproceedings{rakibul2016tangail,\n  title={Planning Practice in Municipality Level of Bangladesh: A Study on Tangail Municipality},\n  author={Rakibul, Muhammad and Kauser, Md. Rakibul Hasan and Mostafiz, Kaiser and others},\n  booktitle={Bangladesh Planning Research Conference (BPRC)},\n  year={2016},\n  month={February}\n}`
+      },
+      {
+        id: 'dataset-hydro',
+        category: 'datasets',
+        type: 'Dataset',
+        date: 'Mendeley Data',
+        title: 'Hydrological Dataset on Flood Magnitude and Recurrence Analysis across Kansas, Iowa, Nebraska, and Missouri (1960–2020)',
+        authors: 'Kaiser Mostafiz',
+        venue: 'Mendeley Data Repository',
+        doi: '10.17632/pkk54vfgps.2',
+        url: 'https://doi.org/10.17632/pkk54vfgps.2',
+        bibtex: `@misc{mostafiz_hydro_dataset,\n  title={Hydrological Dataset on Flood Magnitude and Recurrence Analysis across Kansas, Iowa, Nebraska, and Missouri (1960--2020)},\n  author={Mostafiz, Kaiser},\n  publisher={Mendeley Data},\n  doi={10.17632/pkk54vfgps.2}\n}`
+      },
+      {
+        id: 'dataset-rscripts',
+        category: 'datasets',
+        type: 'R Scripts / Dataset',
+        date: 'Mendeley Data',
+        title: 'R Scripts for Hydrological Data Processing and Flood Frequency Analysis across Kansas, Iowa, Nebraska, and Missouri (1960–2020)',
+        authors: 'Kaiser Mostafiz',
+        venue: 'Mendeley Data Repository',
+        doi: '10.17632/rfb376zdwv.1',
+        url: 'https://doi.org/10.17632/rfb376zdwv.1',
+        bibtex: `@misc{mostafiz_r_scripts,\n  title={R Scripts for Hydrological Data Processing and Flood Frequency Analysis across Kansas, Iowa, Nebraska, and Missouri (1960--2020)},\n  author={Mostafiz, Kaiser},\n  publisher={Mendeley Data},\n  doi={10.17632/rfb376zdwv.1}\n}`
+      }
+    ];
+
+    const PROJECTS = [
+      {
+        title: 'MNRC 2026 Poster: Flood Magnitude & Frequency in Missouri',
+        category: 'hydrology',
+        tag: 'Hydrology · ArcGIS Pro',
+        summary: 'Analyzed long-term USGS gaging station data across Missouri using flood frequency analysis and ArcGIS Pro, identifying a shift toward fewer small floods and more extreme high-impact events along the Missouri and Mississippi River corridors.',
+        url: 'https://www.linkedin.com/posts/kaisermostafiz_i-recently-presented-my-research-at-the-missouri-activity-7425233524909031424-lZPt'
+      },
+      {
+        title: 'Lower Missouri River Basin Flood Shifts (32nd EIDF)',
+        category: 'hydrology',
+        tag: 'Hydrology · R · Clustering',
+        summary: 'Compared 1960–1990 vs. 1991–2020 flood records across Nebraska, Iowa, Kansas, and Missouri using flood frequency analysis, K-means clustering, and CART modeling.',
+        url: 'https://www.linkedin.com/posts/kaiser-mostafiz-6b7864184_researchpresentation-climatechange-floodrisk-activity-7322080030371577856-OCKe'
+      },
+      {
+        title: 'Understanding Climate Change-Driven Flooding in Missouri',
+        category: 'hydrology',
+        tag: 'Climate & Floods',
+        summary: 'Geospatial and hydrologic exploration of climate-driven flooding patterns across Missouri.',
+        url: 'https://www.linkedin.com/posts/kaiser-mostafiz-6b7864184_understanding-activity-7300584209943797761-qAUm'
+      },
+      {
+        title: 'Extract 3D Buildings from LiDAR Data',
+        category: 'lidar',
+        tag: 'LiDAR · 3D Modeling',
+        summary: 'Processed raw LiDAR point clouds in ArcGIS, classified ground and building points, generated DEMs and DSMs, and constructed 3D building models.',
+        url: 'https://www.linkedin.com/posts/kaisermostafiz_gis-lidar-3dmodeling-share-7323778365818122240-7M4v'
+      },
+      {
+        title: '3D Map of Americans 85 or Older (ArcScene)',
+        category: 'lidar',
+        tag: 'ArcScene · 3D Cartography',
+        summary: 'Built a 3D thematic map in ArcScene visualizing demographic patterns of Americans aged 85 and older.',
+        url: 'https://www.linkedin.com/posts/kaiser-mostafiz-6b7864184_using-arcscene-a-3d-map-depicts-the-general-activity-7241848575318499328-lYQs'
+      },
+      {
+        title: 'Mapping Austin’s Workforce & Housing Trends',
+        category: 'gis',
+        tag: 'Geoprocessing · Urban GIS',
+        summary: 'Analyzed neighborhood-level workforce and housing trends in Austin, Texas using GIS geoprocessing workflows.',
+        url: 'https://www.linkedin.com/posts/kaiser-mostafiz-6b7864184_mapping-gis-urbanplanning-activity-7303657999527555073--EEL'
+      },
+      {
+        title: 'Austin Metropolitan Region Spatial Analysis Study Area',
+        category: 'gis',
+        tag: 'Spatial Analysis',
+        summary: 'Designed and delineated a spatial analysis study area focused on the rapidly growing Austin metropolitan region.',
+        url: 'https://www.linkedin.com/posts/kaiser-mostafiz-6b7864184_as-part-of-my-spatial-analysis-coursework-activity-7303538432478220288-TUCW'
+      },
+      {
+        title: 'Crime Pattern Hotspot Analysis Using ArcGIS Pro',
+        category: 'gis',
+        tag: 'Hotspot Analysis',
+        summary: 'Conducted spatial hotspot analysis in ArcGIS Pro to detect statistically significant geographic crime clusters.',
+        url: 'https://www.linkedin.com/posts/kaiser-mostafiz-6b7864184_gis-crimeanalysis-hotspotanalysis-activity-7311853149000998912-_oOu'
+      },
+      {
+        title: 'Impact of Home Heating Fuel Types (U.S. Census Data)',
+        category: 'gis',
+        tag: 'Census Data · Public Health',
+        summary: 'GIS and data analysis exploring residential heating fuel types using U.S. Census data, referencing Columbia University Mailman School of Public Health research.',
+        url: 'https://www.linkedin.com/posts/kaiser-mostafiz-6b7864184_exploring-dataanalysis-gis-activity-7300582165983989760-izHn'
+      },
+      {
+        title: 'Judge — 2025 Missouri Junior Academy of Science (MJAS)',
+        category: 'service',
+        tag: 'STEM Mentorship',
+        summary: 'Served as a competition judge evaluating student STEM projects at the 2025 Missouri Junior Academy of Science.',
+        url: 'https://www.linkedin.com/posts/kaiser-mostafiz-6b7864184_scienceeducation-stem-mentorship-activity-7303856349140893697-yj6c'
+      }
+    ];
+
+    const GALLERY_ITEMS = [
+      {
+        title: 'Biogeomorphic Survey, 2025',
+        category: 'field',
+        file: '01-biogeomorphic-survey.jpg',
+        caption: 'Participated in biogeomorphic and wetland field investigations involving soil coring, riparian condition observations, and restoration-focused environmental analysis, strengthening understanding of wetland processes, soil–water interactions, and applied watershed restoration.'
+      },
+      {
+        title: 'MNRC 2026',
+        category: 'conference',
+        file: '02-mnrc-2026.jpg',
+        caption: 'Presented research at the Missouri Natural Resources Conference on climate-driven flood magnitude and recurrence changes in the Lower Missouri River Basin with natural resources, water management, and environmental planning practitioners.'
+      },
+      {
+        title: 'Barton Fen, 2024',
+        category: 'field',
+        file: '03-barton-fen-2024.jpg',
+        caption: 'Conducted soil coring surveys at Barton Fen in collaboration with the Mark Twain National Forest Service to assess wetland expansion and sediment deposition near riparian corridors, including soil horizon logging, USDA classification, and lab prep for XRF analysis.'
+      },
+      {
+        title: 'FSDMP 2024',
+        category: 'field',
+        file: '04-fsdmp-2024.jpg',
+        caption: 'Supported OEWRI’s implementation of the Forest Soil Disturbance Monitoring Protocol Rapid Assessment in the Mark Twain National Forest for the U.S. Forest Service, documenting pre- and post-treatment compaction, rutting, erosion, and soil mixing.'
+      },
+      {
+        title: 'James River, 2025',
+        category: 'field',
+        file: '05-james-river-2025.jpg',
+        caption: 'Supported OEWRI’s water quality monitoring and modeling for the Pearson Creek Watershed project with the James River Basin Partnership, evaluating nonpoint source pollution, urban runoff, and BMP effectiveness via discharge measurements and STEPL modeling.'
+      },
+      {
+        title: 'Lab Work',
+        category: 'field',
+        file: '06-lab-work.jpg',
+        caption: 'Processed field soil core samples by oven-drying for two days, grinding, and sieving by particle size—preparing fractions under 2 mm for XRF analysis while archiving larger fractions for reference.'
+      },
+      {
+        title: 'SEDAAG Annual Meeting 2025',
+        category: 'conference',
+        file: '07-sedaag-2025.jpg',
+        caption: 'Presented thesis research on hydrological shifts in flood magnitude and recurrence across the Lower Midwest at the SEDAAG Annual Meeting 2025 in Lexington, KY.'
+      },
+      {
+        title: 'Working with GIS (OEWRI)',
+        category: 'field',
+        file: '08-working-with-gis.jpg',
+        caption: 'Contributed as a Research Assistant at OEWRI (Missouri State University) across fieldwork, GIS analysis, data processing, and technical reporting—including building an ArcGIS Instant App showcasing OEWRI’s past and ongoing projects.'
+      },
+      {
+        title: 'Mexico 2025',
+        category: 'personal',
+        file: '09-mexico-2025.jpg',
+        caption: 'Spent time in nature to recharge and reflect away from daily academic responsibilities—reconnecting with landscapes, balance, and curiosity.'
+      },
+      {
+        title: 'Grand Falls, MO',
+        category: 'personal',
+        file: '10-grand-falls-mo.jpg',
+        caption: 'A quiet pause beside Shoal Creek at Grand Falls in Missouri—a peaceful reminder of a lifelong connection to water and natural landscapes.'
+      }
+    ];
+
+    const CERTIFICATES = [
+      { title: 'Automating Workflows Using ArcGIS Pro Tasks', date: 'Mar 2025', category: 'arcgis', url: 'https://drive.google.com/file/d/1PxYULLPxU2lAf4Gv7jgvCdLz105yDHwr/preview' },
+      { title: 'Editing Basics in ArcGIS Pro', date: 'Mar 2025', category: 'arcgis', url: 'https://drive.google.com/file/d/1gHH7kbdWSIRdGzbM60_LDGJeAR5cwbnE/preview' },
+      { title: 'Terrain Analysis Using ArcGIS Pro', date: 'Mar 2025', category: 'arcgis', url: 'https://drive.google.com/file/d/1V5drdob2-hN9ideDU4BrvzyI3uVM7mlg/preview' },
+      { title: 'Introduction to 3D Visualization (ArcGIS)', date: 'Mar 2025', category: 'arcgis', url: 'https://drive.google.com/file/d/1gXS29EYuhZgQgA9FKnnblPH84wQDTvc4/preview' },
+      { title: 'Exploring 3D Features Using ArcGIS 3D Analyst', date: 'Mar 2025', category: 'arcgis', url: 'https://drive.google.com/file/d/1Klpvwq8KU34qRF17CFO55OTiMuKHOV6L/preview' },
+      { title: 'Processing Raster Data Using ArcGIS Pro', date: 'Feb 2025', category: 'arcgis', url: 'https://drive.google.com/file/d/1zHrrkvFcxBYUyEDea07LBaIq1KgdzanY/preview' },
+      { title: 'Displaying Raster Data in ArcGIS', date: 'Feb 2025', category: 'arcgis', url: 'https://drive.google.com/file/d/1q3dS8sOqks2oQLSacMEDbbpRnU5Ky7hZ/preview' },
+      { title: 'Creating and Sharing Animation in ArcGIS Pro', date: 'Feb 2025', category: 'arcgis', url: 'https://drive.google.com/file/d/1RyHKdi_AclWTp7YGfr0IHmF0wooukKbG/preview' },
+      { title: 'Building Geoprocessing Models Using ArcGIS Pro', date: 'Feb 2025', category: 'arcgis', url: 'https://drive.google.com/file/d/1XtVVfz7VZ_2czBmp-2nAZ1RGs3IsETU-/preview' },
+      { title: 'Creating a Web Map in ArcGIS Pro', date: 'Feb 2025', category: 'arcgis', url: 'https://drive.google.com/file/d/16grtU5TJ0iCzQpiCUJ9MdNqeziWsRfrf/preview' },
+      { title: 'Creating a Map Layout (ArcGIS Pro)', date: 'Feb 2025', category: 'arcgis', url: 'https://drive.google.com/file/d/1lL6oDm48aOkIFZ8B_A4XwKZ1WqeJysJH/preview' },
+      { title: 'Labeling Map Features (ArcGIS Pro)', date: 'Feb 2025', category: 'arcgis', url: 'https://drive.google.com/file/d/122mN3a44gBfXaRZomjUx1kHknzhVRs1u/preview' },
+      { title: 'Regression Analysis: Performing Random Forest Regression Using ArcGIS Pro', date: 'Nov 2024', category: 'arcgis', url: 'https://drive.google.com/file/d/1uprxaEHE1fXO5nMMK5PC2gcViiIuSlq2/preview' },
+      { title: 'Space-Time Analysis: Finding Temporal Trends (ArcGIS Pro)', date: 'Nov 2024', category: 'arcgis', url: 'https://drive.google.com/file/d/1ITzuCBv8HuYUn1apLuQ5H_MCNCEg8vBV/preview' },
+      { title: 'Complete Remote Sensing and GIS', date: 'Certificate', category: 'rs', url: 'https://drive.google.com/file/d/1x3uWvv3ll1OSPlmAg0CbGrllNEcOo93G/preview' },
+      { title: 'Synthetic Aperture Radar (SAR)', date: 'Certificate', category: 'rs', url: 'https://drive.google.com/file/d/1fSGbtfBYdJ4OgtzcyVNJfzR4JJwpdrDE/preview' },
+      { title: 'Remote Sensing of Algal Blooms', date: 'Certificate', category: 'rs', url: 'https://drive.google.com/file/d/11CVlkkzBwlc9T3_ViHjhN_N25f-TcMPj/preview' },
+      { title: 'Remote Sensing for Drought Monitoring', date: 'Certificate', category: 'rs', url: 'https://drive.google.com/file/d/1RzcgXr7nbuxxXxJp0WMuGzarSmenHtXK/preview' },
+      { title: 'Core Spatial Data & GIS with R and QGIS', date: 'Certificate', category: 'gis-r', url: 'https://drive.google.com/file/d/1SwWR61NVmPJlAvR6r5xqKaarUu4w4lt5/preview' },
+      { title: 'XRF Laboratory Safety Certificate', date: 'Safety', category: 'safety', url: 'https://drive.google.com/file/d/1lOIhPi03RfQtKQK1RnrMA0iIuBrBqGuv/preview' },
+      { title: 'GRE Score Milestone (LinkedIn)', date: 'Test Score', category: 'safety', url: 'https://www.linkedin.com/posts/kaiser-mostafiz-6b7864184_im-so-happy-with-my-gre-score-activity-7141110185628020736-UbEx' },
+      { title: 'IELTS Score Milestone (LinkedIn)', date: 'Test Score', category: 'safety', url: 'https://www.linkedin.com/posts/kaiser-mostafiz-6b7864184_im-so-happy-with-my-ielts-score-thank-activity-7032369998861922304-Ftff' }
+    ];
+
+    const state = {
+      showAllNews: false,
+      researchFilter: 'all',
+      openBibtex: {},
+      projectFilter: 'all',
+      galleryFilter: 'all',
+      certFilter: 'all',
+      certQuery: ''
+    };
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Copy unavailable in this browser');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderNews() {
+      const list = document.getElementById('newsList');
+      const btn = document.getElementById('toggleNewsBtn');
+      const visible = state.showAllNews ? NEWS_ITEMS : NEWS_ITEMS.slice(0, 5);
+      list.innerHTML = visible.map(item => `
+        <li class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
+          <span class="font-mono text-[11px] font-medium text-slate-400 sm:w-24 shrink-0">${item.date}</span>
+          <span class="leading-relaxed text-slate-700">
+            <span class="mr-1.5 inline-block rounded bg-white px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-accent border border-slate-200">${item.badge}</span>
+            ${item.text}
+          </span>
+        </li>
+      `).join('');
+      btn.textContent = state.showAllNews ? 'Show fewer' : `Show all (${NEWS_ITEMS.length})`;
+    }
+
+    function renderResearch() {
+      const filters = [
+        { id: 'all', label: `All (${RESEARCH_WORKS.length})` },
+        { id: 'thesis-articles', label: 'Thesis & Articles (2)' },
+        { id: 'conferences', label: 'Conferences & Posters (4)' },
+        { id: 'datasets', label: 'Datasets & R Scripts (2)' }
+      ];
+      document.getElementById('researchFilters').innerHTML = filters.map(f => `
+        <button type="button" data-rfilter="${f.id}"
+                class="rounded-full border px-3 py-1 text-xs font-medium transition-colors ${state.researchFilter === f.id ? 'filter-pill-active' : 'border-slate-200 bg-white text-slate-600 hover:border-accent hover:text-accent'}">
+          ${f.label}
+        </button>
+      `).join('');
+
+      const items = state.researchFilter === 'all'
+        ? RESEARCH_WORKS
+        : RESEARCH_WORKS.filter(r => r.category === state.researchFilter);
+
+      document.getElementById('researchList').innerHTML = items.map(item => {
+        const isOpen = !!state.openBibtex[item.id];
+        return `
+          <article class="rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-slate-300">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="rounded-full bg-accentSoft px-2.5 py-0.5 font-semibold text-accent">${item.type}</span>
+              <span class="text-slate-500">${item.date}</span>
+              ${item.doi ? `<span class="font-mono text-[11px] text-slate-400">DOI: ${item.doi}</span>` : ''}
+            </div>
+            <h3 class="mt-2 text-base font-semibold leading-snug text-slate-900">${item.title}</h3>
+            <p class="mt-1 text-xs text-slate-600">${item.authors}</p>
+            <p class="mt-0.5 text-xs italic text-slate-500">${item.venue}</p>
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-700 hover:border-accent hover:text-accent transition-colors">
+                ${item.doi ? 'DOI / Link' : 'View'} ↗
+              </a>
+              <button type="button" data-bibtex-toggle="${item.id}"
+                      class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-600 hover:border-accent hover:text-accent transition-colors">
+                ${isOpen ? 'Hide BibTeX' : 'BibTeX'}
+              </button>
+            </div>
+            ${isOpen ? `
+              <div class="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
+                <div class="mb-2 flex items-center justify-between">
+                  <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">BibTeX Citation</span>
+                  <button type="button" data-bibtex-copy="${item.id}" class="text-[11px] font-semibold text-accent hover:underline">Copy</button>
+                </div>
+                <pre class="bibtex-pre text-[11px] leading-relaxed text-slate-700">${item.bibtex}</pre>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderProjects() {
+      const filters = [
+        { id: 'all', label: `All (${PROJECTS.length})` },
+        { id: 'hydrology', label: 'Hydrology & Floods (3)' },
+        { id: 'gis', label: 'GIS & Spatial (4)' },
+        { id: 'lidar', label: '3D & LiDAR (2)' },
+        { id: 'service', label: 'Service (1)' }
+      ];
+      document.getElementById('projectFilters').innerHTML = filters.map(f => `
+        <button type="button" data-pfilter="${f.id}"
+                class="rounded-full border px-3 py-1 text-xs font-medium transition-colors ${state.projectFilter === f.id ? 'filter-pill-active' : 'border-slate-200 bg-white text-slate-600 hover:border-accent hover:text-accent'}">
+          ${f.label}
+        </button>
+      `).join('');
+
+      const items = state.projectFilter === 'all'
+        ? PROJECTS
+        : PROJECTS.filter(p => p.category === state.projectFilter);
+
+      document.getElementById('projectsGrid').innerHTML = items.map(p => `
+        <article class="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 hover:border-teal-300 transition-colors">
+          <div>
+            <span class="inline-block rounded bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">${p.tag}</span>
+            <h3 class="mt-2 text-sm font-semibold leading-snug text-slate-900">${p.title}</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600">${p.summary}</p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-100">
+            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-accent hover:underline">
+              View post on LinkedIn →
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderGallery() {
+      const filters = [
+        { id: 'all', label: `All (${GALLERY_ITEMS.length})` },
+        { id: 'field', label: 'Field & Lab (6)' },
+        { id: 'conference', label: 'Conferences (2)' },
+        { id: 'personal', label: 'Nature & Reflection (2)' }
+      ];
+      document.getElementById('galleryFilters').innerHTML = filters.map(f => `
+        <button type="button" data-gfilter="${f.id}"
+                class="rounded-full border px-3 py-1 text-xs font-medium transition-colors ${state.galleryFilter === f.id ? 'filter-pill-active' : 'border-slate-200 bg-white text-slate-600 hover:border-accent hover:text-accent'}">
+          ${f.label}
+        </button>
+      `).join('');
+
+      const items = state.galleryFilter === 'all'
+        ? GALLERY_ITEMS
+        : GALLERY_ITEMS.filter(g => g.category === state.galleryFilter);
+
+      document.getElementById('galleryGrid').innerHTML = items.map(g => `
+        <article class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <div class="flex h-28 flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-teal-50/70 px-4 text-center border-b border-slate-100">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-accent">${g.category === 'conference' ? 'Conference Photo' : g.category === 'personal' ? 'Outdoor Photo' : 'Field / Lab Photo'}</span>
+            <span class="mt-1 font-mono text-[11px] text-slate-500">assets/gallery/${g.file}</span>
+          </div>
+          <div class="p-4">
+            <h3 class="text-sm font-semibold text-slate-900">${g.title}</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600">${g.caption}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderCertificates() {
+      const filters = [
+        { id: 'all', label: `All (${CERTIFICATES.length})` },
+        { id: 'arcgis', label: 'ArcGIS Pro (14)' },
+        { id: 'rs', label: 'Remote Sensing (4)' },
+        { id: 'gis-r', label: 'R & QGIS (1)' },
+        { id: 'safety', label: 'Safety & Scores (3)' }
+      ];
+      document.getElementById('certFilters').innerHTML = filters.map(f => `
+        <button type="button" data-cfilter="${f.id}"
+                class="rounded-full border px-3 py-1 text-xs font-medium transition-colors ${state.certFilter === f.id ? 'filter-pill-active' : 'border-slate-200 bg-white text-slate-600 hover:border-accent hover:text-accent'}">
+          ${f.label}
+        </button>
+      `).join('');
+
+      const q = state.certQuery.trim().toLowerCase();
+      const items = CERTIFICATES.filter(c => {
+        const matchCat = state.certFilter === 'all' || c.category === state.certFilter;
+        const matchQ = !q || c.title.toLowerCase().includes(q) || c.date.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const container = document.getElementById('certList');
+      if (!items.length) {
+        container.innerHTML = `<div class="p-5 text-center text-xs text-slate-500">No certificates match "${state.certQuery}".</div>`;
+      } else {
+        container.innerHTML = items.map(c => `
+          <div class="flex items-center justify-between gap-4 px-4 py-3 hover:bg-slate-50/70 transition-colors">
+            <div class="min-w-0">
+              <p class="text-xs font-medium text-slate-900">${c.title}</p>
+              <p class="text-[11px] text-slate-400">${c.date}</p>
+            </div>
+            <a href="${c.url}" target="_blank" rel="noopener noreferrer"
+               class="shrink-0 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-accent hover:border-accent transition-colors">
+              View ↗
+            </a>
+          </div>
+        `).join('');
+      }
+      document.getElementById('certCount').textContent = `Showing ${items.length} of ${CERTIFICATES.length} deduplicated certificates & milestones (all 27 raw Drive links preserved in data/site-content.json).`;
+    }
+
+    // Event Listeners
+    document.getElementById('copyEmailBtn').addEventListener('click', () => {
+      copyText('kaiser.bibm@gmail.com', 'Email copied to clipboard');
+    });
+
+    document.getElementById('toggleNewsBtn').addEventListener('click', () => {
+      state.showAllNews = !state.showAllNews;
+      renderNews();
+    });
+
+    document.getElementById('researchFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-rfilter]');
+      if (!btn) return;
+      state.researchFilter = btn.dataset.rfilter;
+      renderResearch();
+    });
+
+    document.getElementById('researchList').addEventListener('click', (e) => {
+      const toggleBtn = e.target.closest('[data-bibtex-toggle]');
+      if (toggleBtn) {
+        const id = toggleBtn.dataset.bibtexToggle;
+        state.openBibtex[id] = !state.openBibtex[id];
+        renderResearch();
+        return;
+      }
+      const copyBtn = e.target.closest('[data-bibtex-copy]');
+      if (copyBtn) {
+        const item = RESEARCH_WORKS.find(r => r.id === copyBtn.dataset.bibtexCopy);
+        if (item) copyText(item.bibtex, 'BibTeX copied to clipboard');
+      }
+    });
+
+    document.getElementById('projectFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pfilter]');
+      if (!btn) return;
+      state.projectFilter = btn.dataset.pfilter;
+      renderProjects();
+    });
+
+    document.getElementById('galleryFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-gfilter]');
+      if (!btn) return;
+      state.galleryFilter = btn.dataset.gfilter;
+      renderGallery();
+    });
+
+    document.getElementById('certFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cfilter]');
+      if (!btn) return;
+      state.certFilter = btn.dataset.cfilter;
+      renderCertificates();
+    });
+
+    document.getElementById('certSearch').addEventListener('input', (e) => {
+      state.certQuery = e.target.value;
+      renderCertificates();
+    });
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!open));
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Modal
+    const modal = document.getElementById('infoModal');
+    function openModal(title, body) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    document.getElementById('comicInfoBtn').addEventListener('click', () => {
+      openModal(
+        'Linking Your Comic PDF in GitHub Pages',
+        'Drop Cape-Coral-Episode-01.pdf into assets/comics/ inside your KaiserMSU.github.io repository (or link a Google Drive share URL if the file exceeds GitHub’s 100 MB limit) and change this button to an <a> tag pointing to that path.'
+      );
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('modalOkBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    // Initial Render
+    renderNews();
+    renderResearch();
+    renderProjects();
+    renderGallery();
+    renderCertificates();
+  </script>
+</body>
+</html>

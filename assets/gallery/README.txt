@@ -1,0 +1,11 @@
+Place your gallery photos in this folder with these filenames:
+- 01-biogeomorphic-survey.jpg
+- 02-mnrc-2026.jpg
+- 03-barton-fen-2024.jpg
+- 04-fsdmp-2024.jpg
+- 05-james-river-2025.jpg
+- 06-lab-work.jpg
+- 07-sedaag-2025.jpg
+- 08-working-with-gis.jpg
+- 09-mexico-2025.jpg
+- 10-grand-falls-mo.jpg
