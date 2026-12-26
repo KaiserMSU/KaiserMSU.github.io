@@ -117,7 +117,7 @@
           <!-- Profile Card -->
           <div class="flex flex-col items-start">
             <div class="relative mb-4 flex h-24 w-24 items-center justify-center rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-900 via-teal-950 to-accent text-2xl font-serif-title font-semibold text-white shadow-sm">
-              KM
+              <img src="assets/kaiser-mostafiz.webp" alt="Kaiser Mostafiz" width="96" height="96" class="h-full w-full rounded-2xl object-cover">
               <span class="absolute -bottom-1 -right-1 inline-flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-emerald-500" title="Open to research collaboration"></span>
             </div>
             <h1 class="font-serif-title text-2xl font-semibold tracking-tight text-slate-900">Kaiser Mostafiz</h1>
@@ -318,7 +318,7 @@
             <p class="mt-1 text-sm text-slate-600">Wetland coring, watershed monitoring, lab processing, conferences, and field notes.</p>
           </div>
 
-          <div id="galleryFilters" class="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Filter fieldwork gallery"></div>
+          <div id="galleryFilters" class="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filter fieldwork gallery"></div>
           <div id="galleryGrid" class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2"></div>
         </section>
 
@@ -570,61 +570,81 @@
       {
         title: 'Biogeomorphic Survey, 2025',
         category: 'field',
-        file: '01-biogeomorphic-survey.jpg',
+        file: '01-biogeomorphic-survey.webp',
+        alt: 'Two researchers paddle a canoe along a wooded river',
+        position: 'center 50%',
         caption: 'Participated in biogeomorphic and wetland field investigations involving soil coring, riparian condition observations, and restoration-focused environmental analysis, strengthening understanding of wetland processes, soil–water interactions, and applied watershed restoration.'
       },
       {
         title: 'MNRC 2026',
         category: 'conference',
-        file: '02-mnrc-2026.jpg',
+        file: '02-mnrc-2026.webp',
+        alt: 'Kaiser presenting a flood research poster at MNRC',
+        position: 'center 50%',
         caption: 'Presented research at the Missouri Natural Resources Conference on climate-driven flood magnitude and recurrence changes in the Lower Missouri River Basin with natural resources, water management, and environmental planning practitioners.'
       },
       {
         title: 'Barton Fen, 2024',
         category: 'field',
-        file: '03-barton-fen-2024.jpg',
+        file: '03-barton-fen-2024.webp',
+        alt: 'Two field researchers crossing the wetland at Barton Fen',
+        position: 'center 50%',
         caption: 'Conducted soil coring surveys at Barton Fen in collaboration with the Mark Twain National Forest Service to assess wetland expansion and sediment deposition near riparian corridors, including soil horizon logging, USDA classification, and lab prep for XRF analysis.'
       },
       {
         title: 'FSDMP 2024',
         category: 'field',
-        file: '04-fsdmp-2024.jpg',
+        file: '04-fsdmp-2024.webp',
+        alt: 'Three team members at the Mark Twain National Forest sign',
+        position: 'center 50%',
         caption: 'Supported OEWRI’s implementation of the Forest Soil Disturbance Monitoring Protocol Rapid Assessment in the Mark Twain National Forest for the U.S. Forest Service, documenting pre- and post-treatment compaction, rutting, erosion, and soil mixing.'
       },
       {
         title: 'James River, 2025',
         category: 'field',
-        file: '05-james-river-2025.jpg',
+        file: '05-james-river-2025.webp',
+        alt: 'Winter stream monitoring under a bridge',
+        position: 'center 64%',
         caption: 'Supported OEWRI’s water quality monitoring and modeling for the Pearson Creek Watershed project with the James River Basin Partnership, evaluating nonpoint source pollution, urban runoff, and BMP effectiveness via discharge measurements and STEPL modeling.'
       },
       {
         title: 'Lab Work',
         category: 'field',
-        file: '06-lab-work.jpg',
+        file: '06-lab-work.webp',
+        alt: 'Kaiser handling soil sieves in the laboratory',
+        position: 'center 18%',
         caption: 'Processed field soil core samples by oven-drying for two days, grinding, and sieving by particle size—preparing fractions under 2 mm for XRF analysis while archiving larger fractions for reference.'
       },
       {
         title: 'SEDAAG Annual Meeting 2025',
         category: 'conference',
-        file: '07-sedaag-2025.jpg',
+        file: '07-sedaag-2025.webp',
+        alt: 'Kaiser presenting his thesis poster at SEDAAG',
+        position: 'center 15%',
         caption: 'Presented thesis research on hydrological shifts in flood magnitude and recurrence across the Lower Midwest at the SEDAAG Annual Meeting 2025 in Lexington, KY.'
       },
       {
         title: 'Working with GIS (OEWRI)',
         category: 'field',
-        file: '08-working-with-gis.jpg',
+        file: '08-working-with-gis.webp',
+        alt: 'Kaiser at a GIS workstation with maps on the wall',
+        position: 'center 66%',
         caption: 'Contributed as a Research Assistant at OEWRI (Missouri State University) across fieldwork, GIS analysis, data processing, and technical reporting—including building an ArcGIS Instant App showcasing OEWRI’s past and ongoing projects.'
       },
       {
         title: 'Mexico 2025',
         category: 'personal',
-        file: '09-mexico-2025.jpg',
+        file: '09-mexico-2025.webp',
+        alt: 'Kaiser in front of a mountain range in Mexico',
+        position: 'center 50%',
         caption: 'Spent time in nature to recharge and reflect away from daily academic responsibilities—reconnecting with landscapes, balance, and curiosity.'
       },
       {
         title: 'Grand Falls, MO',
         category: 'personal',
-        file: '10-grand-falls-mo.jpg',
+        file: '10-grand-falls-mo.webp',
+        alt: 'Kaiser beside the waterfall at Grand Falls',
+        position: 'center 45%',
         caption: 'A quiet pause beside Shoal Creek at Grand Falls in Missouri—a peaceful reminder of a lifelong connection to water and natural landscapes.'
       }
     ];
@@ -813,7 +833,7 @@
         { id: 'personal', label: 'Nature & Reflection (2)' }
       ];
       document.getElementById('galleryFilters').innerHTML = filters.map(f => `
-        <button type="button" data-gfilter="${f.id}"
+        <button type="button" data-gfilter="${f.id}" aria-pressed="${state.galleryFilter === f.id}"
                 class="rounded-full border px-3 py-1 text-xs font-medium transition-colors ${state.galleryFilter === f.id ? 'filter-pill-active' : 'border-slate-200 bg-white text-slate-600 hover:border-accent hover:text-accent'}">
           ${f.label}
         </button>
@@ -825,10 +845,9 @@
 
       document.getElementById('galleryGrid').innerHTML = items.map(g => `
         <article class="overflow-hidden rounded-xl border border-slate-200 bg-white">
-          <div class="flex h-28 flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-teal-50/70 px-4 text-center border-b border-slate-100">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-accent">${g.category === 'conference' ? 'Conference Photo' : g.category === 'personal' ? 'Outdoor Photo' : 'Field / Lab Photo'}</span>
-            <span class="mt-1 font-mono text-[11px] text-slate-500">assets/gallery/${g.file}</span>
-          </div>
+          <a href="assets/gallery/${g.file}" target="_blank" rel="noopener" class="block overflow-hidden bg-slate-100 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-700" aria-label="Open full photo for ${g.title} in a new tab">
+            <img src="assets/gallery/${g.file}" alt="${g.alt || g.title}" loading="lazy" decoding="async" class="block w-full object-cover" style="aspect-ratio:4/3;object-position:${g.position || 'center'}">
+          </a>
           <div class="p-4">
             <h3 class="text-sm font-semibold text-slate-900">${g.title}</h3>
             <p class="mt-1.5 text-xs leading-relaxed text-slate-600">${g.caption}</p>
@@ -960,3 +979,4 @@
   </script>
 </body>
 </html>
+
